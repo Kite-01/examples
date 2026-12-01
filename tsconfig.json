@@ -6,6 +6,7 @@
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "types": ["node"],
+    "typeRoots": ["./node_modules/@types"],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true
