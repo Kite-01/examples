@@ -56,14 +56,14 @@ app.get(
     price: "0.01",
     currency: "USD",
     description: "The page pays for itself",
-    paywall: paywall({ appName: "Kite paywall", testnet: true }),
+    paywall: paywall(),
   }),
   (c) => c.html(article),
 );
 ```
 
 - The middleware tells a browser from an agent the way `@x402/core` does: it accepts `text/html` and its user agent says `Mozilla`.
-- The paywall's script loads from jsDelivr by default. This example serves it itself from `node_modules/@kite-01/paywall/dist/browser`, with `scriptUrl`, so it doesn't depend on a CDN.
+- The paywall names the seller by the page's own host, which the browser's address bar vouches for, and reads balances through public RPCs, so `paywall()` takes no settings.
 - Each network is its own route and its own Kite server, because a Kite server runs on testnet or mainnet.
 
 ## Limits

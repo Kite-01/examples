@@ -84,14 +84,6 @@ const app = new Hono();
 
 app.use("/fonts/*", serveStatic({ root: "./node_modules/geist/dist" }));
 app.get("/style.css", serveStatic({ path: "./public/style.css" }));
-// The paywall's script, served from here rather than jsDelivr.
-app.use(
-  "/paywall/*",
-  serveStatic({
-    root: "./node_modules/@kite-01/paywall/dist/browser",
-    rewriteRequestPath: (path) => path.replace(/^\/paywall/, ""),
-  }),
-);
 
 app.get("/", (c) => c.html(landing()));
 
@@ -106,11 +98,7 @@ for (const network of Networks) {
       price,
       currency,
       description: title,
-      paywall: paywall({
-        appName: "Kite paywall",
-        testnet: network === "testnet",
-        scriptUrl: "/paywall/paywall.js",
-      }),
+      paywall: paywall(),
     }),
     (c) => {
       c.header("X-Kite-Network", network);
