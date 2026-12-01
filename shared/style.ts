@@ -14,6 +14,9 @@ export const style = `
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -40,9 +43,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero .wrap { position: relative; z-index: 1; padding-block: 96px; }
 h1 { max-width: 14ch; margin: 0; font-weight: 500; font-size: clamp(40px, 6vw, 80px); letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
 
-.layout { padding-block: 64px 96px; }
+.layout { flex: 1; width: 100%; padding-block: 64px 96px; }
 
-article { max-width: 680px; }
+article { min-width: 0; }
 article > :first-child { margin-top: 0; }
 article p, article ul, article ol { margin: 0 0 24px; }
 article h2 { margin: 64px 0 16px; font-weight: 500; font-size: 34px; letter-spacing: -0.04em; line-height: 1.05; }
