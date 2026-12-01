@@ -81,7 +81,7 @@
     "shared": {
       "name": "@examples/shared",
       "dependencies": {
-        "@kite-01/paywall": "^0.1.1",
+        "@kite-01/paywall": "^0.3.0",
         "@kite-01/x402": "^0.2.0",
         "marked": "18.4.0",
       },
@@ -258,7 +258,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
-    "@kite-01/paywall": ["@kite-01/paywall@0.1.1", "", { "dependencies": { "@x402/core": "2.32.0" } }, "sha512-NzPy0ufjN345Kt2EpFPAnAeWKwA9fpjTKHOP8nHAQ7PQ/O5NJmn+W7ChYnwB6w5m04E1BmdmBezFCo+td4wl3g=="],
+    "@kite-01/paywall": ["@kite-01/paywall@0.3.0", "", { "dependencies": { "@x402/core": "2.32.0" }, "peerDependencies": { "@stellar/stellar-sdk": "^17.4.0", "@x402/evm": "^2.32.0", "@x402/stellar": "^2.32.0", "viem": "^2.30.0" }, "optionalPeers": ["@stellar/stellar-sdk", "@x402/evm", "@x402/stellar", "viem"] }, "sha512-hzRbs1EDyMc7Xzcj4368/cWZqufu3sCjN1PSMvt1MgPM2OK48U4xRFqh4ab3eQ9IJYK/soPbk28fM2K7gw+yLg=="],
 
     "@kite-01/sdk": ["@kite-01/sdk@2.5.0", "", {}, "sha512-XEMLBqGwgaWVQayHRNvSwNMXHvPHXxi4+FuyfErARqVnqGEYUgeBLPbCgY/IbIuSxNqYB01G44jJudhJjFWZyQ=="],
 
