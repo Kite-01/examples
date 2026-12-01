@@ -18,4 +18,5 @@ app.get("/", x402(x402Options(process.env)), (req, res) => {
   }
 });
 
-app.listen(3002, () => console.log("Express on http://localhost:3002"));
+const port = Number(process.env.PORT ?? 3002);
+app.listen(port, () => console.log(`Express on http://localhost:${port}`));

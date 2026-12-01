@@ -20,5 +20,6 @@ app.get(
   },
 );
 
-await app.listen({ port: 3003 });
-console.log("Fastify on http://localhost:3003");
+const port = Number(process.env.PORT ?? 3003);
+await app.listen({ port, host: "0.0.0.0" });
+console.log(`Fastify on http://localhost:${port}`);

@@ -62,7 +62,34 @@ bun run start http://localhost:3001
 
 It prints the settlement transaction and the article as Markdown.
 
-## Deploy the Worker
+## Deploy
+
+There's no build step except for Next.js: Bun runs the TypeScript as it is. Each server listens on `PORT` when the host sets one, and every example reads its settings from environment variables, so set `KITE_URL`, `KITE_API_KEY_ID`, `KITE_PRIVATE_KEY`, and optionally `PRICE` and `CURRENCY`, on the host instead of a `.env`.
+
+The apps import `shared` from the repository, so deploy from the whole repository with the app's folder as the root directory, not the folder alone.
+
+### Render
+
+Create one **Web Service** per app:
+
+| Setting        | Value                                                             |
+| -------------- | ----------------------------------------------------------------- |
+| Language       | Node                                                              |
+| Root Directory | `apps/hono` (or `express`, `fastify`, `elysia`, `nextjs`)         |
+| Build Command  | `bun install`, or `bun install && bun run build` for Next.js      |
+| Start Command  | `bun run start`                                                   |
+| Environment    | The variables above, and `BUN_VERSION` (such as `1.4.5`)          |
+| Build Filters  | `apps/hono/**` and `shared/**`, so a change to `shared` redeploys |
+
+`BUN_VERSION` is needed because `bun.lock` is at the repository's root, not in the app's folder, which is where Render looks for it.
+
+### Vercel
+
+Import the repository once per app, with the app's folder as the **Root Directory**. Vercel detects Next.js, and Express, Hono, Fastify and Elysia from `server.ts`, so there's nothing to configure beyond the environment variables. Keep **Include files outside the root directory** on, for `shared`.
+
+On Vercel, Elysia is served from its default export rather than `listen`, which `server.ts` skips there.
+
+### Cloudflare Workers
 
 Wrangler reads the `.env` only for `wrangler dev`. For a deployed Worker, set the same values on Cloudflare:
 
