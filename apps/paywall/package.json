@@ -1,0 +1,27 @@
+{
+  "name": "kite-paywall-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch server.ts",
+    "check": "tsc --noEmit",
+    "agent": "bun agent.ts"
+  },
+  "dependencies": {
+    "@hono/bun": "1.0.1",
+    "@kite-01/paywall": "^0.1.0",
+    "@kite-01/x402": "^0.2.0",
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/stellar": "2.32.0",
+    "geist": "1.9.2",
+    "hono": "4.13.23",
+    "marked": "18.3.0",
+    "viem": "2.56.9"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
