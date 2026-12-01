@@ -20,7 +20,6 @@ const app = new Elysia().get(
   { beforeHandle: x402(x402Options(process.env)) },
 );
 
-// Vercel serves the default export itself
 export default app;
 
 if (!process.env.VERCEL) {
