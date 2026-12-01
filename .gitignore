@@ -3,3 +3,4 @@ node_modules
 .next
 .wrangler
 next-env.d.ts
+.DS_Store
