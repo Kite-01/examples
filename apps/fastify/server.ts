@@ -15,7 +15,7 @@ app.get(
   { preHandler: x402(x402Options(process.env)) },
   async (request, reply) => {
     return wantsHtml(request.headers.accept)
-      ? reply.type("text/html").send(page("Fastify", process.env.KITE_NETWORK))
+      ? reply.type("text/html").send(page())
       : reply.headers(markdownHeaders).send(markdown);
   },
 );

@@ -12,7 +12,7 @@ const app = new Hono();
 
 app.get("/", x402(x402Options(process.env)), (c) => {
   return wantsHtml(c.req.header("accept"))
-    ? c.html(page("Hono", process.env.KITE_NETWORK))
+    ? c.html(page())
     : c.body(markdown, 200, markdownHeaders);
 });
 

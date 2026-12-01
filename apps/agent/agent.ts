@@ -5,17 +5,17 @@ import { ExactStellarScheme } from "@x402/stellar/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 
 const url = process.argv[2] ?? "http://localhost:3001";
-const { STELLAR_SECRET, EVM_PRIVATE_KEY, KITE_NETWORK } = process.env;
+const { STELLAR_SECRET, EVM_PRIVATE_KEY } = process.env;
 
 const client = new x402Client().setSpendControls(false);
 
 if (STELLAR_SECRET) {
-  const network =
-    KITE_NETWORK === "mainnet" ? "stellar:pubnet" : "stellar:testnet";
-  client.register(
-    "stellar:*",
-    new ExactStellarScheme(createEd25519Signer(STELLAR_SECRET, network)),
-  );
+  for (const network of ["stellar:testnet", "stellar:pubnet"] as const) {
+    client.register(
+      network,
+      new ExactStellarScheme(createEd25519Signer(STELLAR_SECRET, network)),
+    );
+  }
 }
 
 if (EVM_PRIVATE_KEY) {

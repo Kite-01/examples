@@ -24,7 +24,7 @@ export default {
     }
 
     return wantsHtml(request.headers.get("accept"))
-      ? new Response(page("Cloudflare Workers", env.KITE_NETWORK), {
+      ? new Response(page(), {
           headers: { ...headers, "content-type": "text/html; charset=utf-8" },
         })
       : new Response(markdown, { headers: { ...headers, ...markdownHeaders } });

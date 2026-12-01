@@ -28,12 +28,6 @@ a { color: inherit; text-underline-offset: 3px; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; }
 .logo::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--yellow); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
-.badge {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
-  font: 500 12px / 1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-}
-.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgb(252 193 1 / 0.25); }
 
 .hero { position: relative; overflow: hidden; background: var(--yellow); border-block: 1px solid rgb(0 0 0 / 0.08); }
 .hero::after {
@@ -44,15 +38,11 @@ a { color: inherit; text-underline-offset: 3px; }
   mask-image: linear-gradient(to left, #000 0%, transparent 65%);
 }
 .hero .wrap { position: relative; z-index: 1; padding-block: 96px; }
-.paid { display: inline-block; margin: 0 0 24px; padding: 4px 12px; border-radius: 999px; background: var(--ink); color: var(--yellow); font: 500 12px / 1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
 h1 { max-width: 14ch; margin: 0; font-weight: 500; font-size: clamp(40px, 6vw, 80px); letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
 
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; padding-block: 64px 96px; }
-.note { position: sticky; top: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-size: 15px; color: var(--ink-muted); }
-.note strong { display: block; margin-bottom: 8px; color: var(--ink); font-weight: 500; }
-.note p { margin: 0; }
+.layout { padding-block: 64px 96px; }
 
-article { max-width: 680px; min-width: 0; }
+article { max-width: 680px; }
 article > :first-child { margin-top: 0; }
 article p, article ul, article ol { margin: 0 0 24px; }
 article h2 { margin: 64px 0 16px; font-weight: 500; font-size: 34px; letter-spacing: -0.04em; line-height: 1.05; }
@@ -66,9 +56,8 @@ article pre { margin: 0 0 24px; padding: 24px; overflow-x: auto; background: var
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 32px; font-size: 14px; color: var(--ink-muted); }
 
 @media (max-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 48px; }
-  .note { position: static; }
-  .hero .wrap { padding-block: 64px; }
+  .layout { padding-top: 48px; }
+    .hero .wrap { padding-block: 64px; }
 }
 @media (max-width: 480px) {
   :root { --gutter: 16px; }

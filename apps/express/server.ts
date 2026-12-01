@@ -12,7 +12,7 @@ const app = express();
 
 app.get("/", x402(x402Options(process.env)), (req, res) => {
   if (wantsHtml(req.headers.accept)) {
-    res.type("html").send(page("Express", process.env.KITE_NETWORK));
+    res.type("html").send(page());
   } else {
     res.set(markdownHeaders).send(markdown);
   }

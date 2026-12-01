@@ -72,10 +72,10 @@ bunx wrangler secret put KITE_PRIVATE_KEY   # and KITE_API_KEY_ID
 bun run deploy
 ```
 
-Set `KITE_URL`, `KITE_NETWORK`, `PRICE` and `CURRENCY` as variables, in `wrangler.jsonc` or the dashboard.
+Set `KITE_URL`, `PRICE` and `CURRENCY` as variables, in `wrangler.jsonc` or the dashboard.
 
 ## Limits
 
 - **Each payment unlocks one request.** Reloading the article asks for a new payment; a real site would start a session once the route runs.
 - **The price must cover Kite's fees.** A chain whose fees are more than the price isn't offered.
-- **On mainnet, payments are real money.** `KITE_NETWORK` only labels the page; the Kite server at `KITE_URL` decides the network.
+- **On mainnet, payments are real money.** The Kite server at `KITE_URL` decides the network.

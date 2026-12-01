@@ -9,7 +9,7 @@ import {
 
 const article = (request: Request) => {
   return wantsHtml(request.headers.get("accept"))
-    ? new Response(page("Next.js", process.env.KITE_NETWORK), {
+    ? new Response(page(), {
         headers: { "content-type": "text/html; charset=utf-8" },
       })
     : new Response(markdown, { headers: markdownHeaders });
