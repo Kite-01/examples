@@ -7,11 +7,11 @@ A short article behind x402, settled by [Kite](https://github.com/Kite-01/server
 
 The page is [`@kite-01/paywall`](https://github.com/Kite-01/monorepo/tree/main/packages/paywall), passed to [`@kite-01/x402`](https://github.com/Kite-01/monorepo/tree/main/packages/x402)'s middleware as `paywall`. Its chains are the ones the Kite app takes x402 payments on, each priced in its own settlement token:
 
-| Chains          | Wallets                                                     |
-| --------------- | ----------------------------------------------------------- |
-| Every EVM chain | MetaMask, Rabby, Coinbase or any other EIP-6963 one         |
-| Stellar         | Freighter, xBull, Hana, Albedo, through Stellar Wallets Kit |
-| Gno.land        | Adena                                                       |
+| Chains          | Wallets                                                            |
+| --------------- | ------------------------------------------------------------------ |
+| Every EVM chain | RainbowKit: MetaMask, Rabby, Coinbase Wallet or any browser wallet |
+| Stellar         | Freighter, xBull, Hana, Albedo, through Stellar Wallets Kit        |
+| Gno.land        | Adena                                                              |
 
 NEAR is offered to agents only: NEAR's browser wallets don't sign the delegate actions its x402 payments are.
 
