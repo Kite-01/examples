@@ -55,6 +55,7 @@ app.get(
     auth: { apiKeyId, privateKey },
     price: "0.01",
     currency: "USD",
+    description: "The page pays for itself",
     paywall: paywall({ appName: "Kite paywall", testnet: true }),
   }),
   (c) => c.html(article),

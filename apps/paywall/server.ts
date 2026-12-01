@@ -105,6 +105,7 @@ for (const network of Networks) {
       ...kite,
       price,
       currency,
+      description: title,
       paywall: paywall({
         appName: "Kite paywall",
         testnet: network === "testnet",
