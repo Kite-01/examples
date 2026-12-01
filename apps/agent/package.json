@@ -1,0 +1,15 @@
+{
+  "name": "@examples/agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun --env-file=../../.env agent.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/stellar": "2.32.0",
+    "viem": "2.56.9"
+  }
+}
