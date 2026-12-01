@@ -16,4 +16,8 @@ app.get("/", x402(x402Options(process.env)), (c) => {
     : c.body(markdown, 200, markdownHeaders);
 });
 
-export default { port: 3001, fetch: app.fetch };
+export default {
+  port: Number(process.env.PORT ?? 3001),
+  fetch: app.fetch,
+  idleTimeout: 255,
+};
