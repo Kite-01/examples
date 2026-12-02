@@ -5,7 +5,7 @@ import {
   page,
   wantsHtml,
   x402Options,
-} from "@examples/shared";
+} from "../../../shared/index.ts";
 
 const article = (request: Request) => {
   return wantsHtml(request.headers.get("accept"))
