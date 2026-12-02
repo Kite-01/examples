@@ -5,7 +5,7 @@ import {
   page,
   wantsHtml,
   x402Options,
-} from "@examples/shared";
+} from "../../shared/index.ts";
 import Fastify from "fastify";
 
 const app = Fastify();

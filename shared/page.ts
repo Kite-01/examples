@@ -1,6 +1,6 @@
 import { marked } from "marked";
-import { markdown, title } from "./article";
-import { style } from "./style";
+import { markdown, title } from "./article.ts";
+import { style } from "./style.ts";
 
 const body = marked.parse(markdown.replace(/^# .+\n/, "")) as string;
 

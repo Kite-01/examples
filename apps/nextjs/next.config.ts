@@ -1,7 +1,5 @@
 import type { NextConfig } from "next";
 
-const config: NextConfig = {
-  transpilePackages: ["@examples/shared"],
-};
+const config: NextConfig = {};
 
 export default config;

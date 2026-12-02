@@ -1,9 +1,9 @@
 import { paywall } from "@kite-01/paywall";
 import type { X402Options } from "@kite-01/x402";
-import { title } from "./article";
+import { title } from "./article.ts";
 
-export { markdown, title } from "./article";
-export { page } from "./page";
+export { markdown, title } from "./article.ts";
+export { page } from "./page.ts";
 
 type Env = Record<string, string | undefined>;
 
