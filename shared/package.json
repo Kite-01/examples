@@ -4,7 +4,7 @@
   "type": "module",
   "exports": "./index.ts",
   "dependencies": {
-    "@kite-01/paywall": "0.3.0",
+    "@kite-01/paywall": "0.4.0",
     "@kite-01/x402": "0.3.0",
     "marked": "18.4.0"
   }
