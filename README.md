@@ -7,20 +7,24 @@ A short article sold for $0.01 with [x402](https://www.x402.org), settled by [Ki
 
 Each server is one route behind [`@kite-01/x402`](https://github.com/Kite-01/monorepo/tree/main/packages/x402), with [`@kite-01/paywall`](https://github.com/Kite-01/monorepo/tree/main/packages/paywall) as the page browsers get.
 
-| Stack              | Folder                                                          | Port |
-| ------------------ | --------------------------------------------------------------- | ---- |
-| Hono               | [`apps/hono`](apps/hono/server.ts)                              | 3001 |
-| Express            | [`apps/express`](apps/express/server.ts)                        | 3002 |
-| Fastify            | [`apps/fastify`](apps/fastify/server.ts)                        | 3003 |
-| Elysia             | [`apps/elysia`](apps/elysia/server.ts)                          | 3004 |
-| Next.js            | [`apps/nextjs`](apps/nextjs/app/route.ts)                       | 3005 |
-| Cloudflare Workers | [`apps/cloudflare-worker`](apps/cloudflare-worker/src/index.ts) | 3006 |
+| Stack              | Folder                                                          | Port | Live                                   |
+| ------------------ | --------------------------------------------------------------- | ---- | -------------------------------------- |
+| Hono               | [`apps/hono`](apps/hono/server.ts)                              | 3001 | <https://hono.paywall.usekite.tech>    |
+| Express            | [`apps/express`](apps/express/server.ts)                        | 3002 | <https://express.paywall.usekite.tech> |
+| Fastify            | [`apps/fastify`](apps/fastify/server.ts)                        | 3003 |                                        |
+| Elysia             | [`apps/elysia`](apps/elysia/server.ts)                          | 3004 | <https://elysia.paywall.usekite.tech>  |
+| Next.js            | [`apps/nextjs`](apps/nextjs/app/route.ts)                       | 3005 | <https://nextjs.paywall.usekite.tech>  |
+| Cloudflare Workers | [`apps/cloudflare-worker`](apps/cloudflare-worker/src/index.ts) | 3006 | <https://worker.paywall.usekite.tech>  |
+
+The live ones run on Kite's testnet.
 
 [`shared`](shared) holds what they have in common: the article, its page, and the x402 settings. [`apps/agent`](apps/agent/agent.ts) pays any of them as an agent would.
 
 ## Set up
 
 You need [Bun](https://bun.sh), and a Kite server with an app that takes x402 payments on at least one chain, plus an API key for it with the `x402`, `quotes:write` and `Transfer:Read` scopes.
+
+Each 402 is an x402 quote (`channel: "x402"`), which Kite opens only where x402 is on for the chain, for the app, and for the app on that chain. A chain where it's off is left out of the 402, with Kite's reason in the server's log.
 
 ```sh
 bun install
