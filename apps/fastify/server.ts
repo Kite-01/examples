@@ -1,5 +1,6 @@
 import { x402 } from "@kite-01/x402/fastify";
 import {
+  landing,
   markdown,
   markdownHeaders,
   page,
@@ -10,8 +11,12 @@ import Fastify from "fastify";
 
 const app = Fastify();
 
+app.get("/", async (_request, reply) => {
+  return reply.type("text/html").send(landing());
+});
+
 app.get(
-  "/",
+  "/article",
   { preHandler: x402(x402Options(process.env)) },
   async (request, reply) => {
     return wantsHtml(request.headers.accept)

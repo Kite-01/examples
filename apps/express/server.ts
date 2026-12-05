@@ -1,5 +1,6 @@
 import { x402 } from "@kite-01/x402/express";
 import {
+  landing,
   markdown,
   markdownHeaders,
   page,
@@ -10,7 +11,11 @@ import express from "express";
 
 const app = express();
 
-app.get("/", x402(x402Options(process.env)), (req, res) => {
+app.get("/", (_req, res) => {
+  res.type("html").send(landing());
+});
+
+app.get("/article", x402(x402Options(process.env)), (req, res) => {
   if (wantsHtml(req.headers.accept)) {
     res.type("html").send(page());
   } else {

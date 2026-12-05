@@ -1,5 +1,6 @@
 import { x402 } from "@kite-01/x402";
 import {
+  landing,
   markdown,
   markdownHeaders,
   page,
@@ -13,7 +14,13 @@ let charge: ReturnType<typeof x402> | undefined;
 
 export default {
   async fetch(request: Request, env: Env) {
-    if (new URL(request.url).pathname !== "/") {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/") {
+      return new Response(landing(), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    if (pathname !== "/article") {
       return new Response("Not found", { status: 404 });
     }
 

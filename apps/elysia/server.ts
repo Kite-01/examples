@@ -1,5 +1,6 @@
 import { x402 } from "@kite-01/x402/elysia";
 import {
+  landing,
   markdown,
   markdownHeaders,
   page,
@@ -8,17 +9,19 @@ import {
 } from "../../shared/index.ts";
 import { Elysia } from "elysia";
 
-const app = new Elysia().get(
-  "/",
-  ({ request }) => {
-    return wantsHtml(request.headers.get("accept"))
-      ? new Response(page(), {
-          headers: { "content-type": "text/html; charset=utf-8" },
-        })
-      : new Response(markdown, { headers: markdownHeaders });
-  },
-  { beforeHandle: x402(x402Options(process.env)) },
-);
+const html = { "content-type": "text/html; charset=utf-8" };
+
+const app = new Elysia()
+  .get("/", () => new Response(landing(), { headers: html }))
+  .get(
+    "/article",
+    ({ request }) => {
+      return wantsHtml(request.headers.get("accept"))
+        ? new Response(page(), { headers: html })
+        : new Response(markdown, { headers: markdownHeaders });
+    },
+    { beforeHandle: x402(x402Options(process.env)) },
+  );
 
 export default app;
 

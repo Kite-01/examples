@@ -3,7 +3,7 @@ import type { X402Options } from "@kite-01/x402";
 import { title } from "./article.ts";
 
 export { markdown, title } from "./article.ts";
-export { page } from "./page.ts";
+export { landing, page } from "./page.ts";
 
 type Env = Record<string, string | undefined>;
 

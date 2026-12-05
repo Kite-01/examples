@@ -13,7 +13,7 @@ Each server is one route behind [`@kite-01/x402`](https://github.com/Kite-01/mon
 | Express            | [`apps/express`](apps/express/server.ts)                        | 3002 | <https://express.paywall.usekite.tech> |
 | Fastify            | [`apps/fastify`](apps/fastify/server.ts)                        | 3003 |                                        |
 | Elysia             | [`apps/elysia`](apps/elysia/server.ts)                          | 3004 | <https://elysia.paywall.usekite.tech>  |
-| Next.js            | [`apps/nextjs`](apps/nextjs/app/route.ts)                       | 3005 | <https://nextjs.paywall.usekite.tech>  |
+| Next.js            | [`apps/nextjs`](apps/nextjs/app/article/route.ts)               | 3005 | <https://nextjs.paywall.usekite.tech>  |
 | Cloudflare Workers | [`apps/cloudflare-worker`](apps/cloudflare-worker/src/index.ts) | 3006 | <https://worker.paywall.usekite.tech>  |
 
 The live ones run on Kite's testnet.
@@ -49,19 +49,19 @@ bun run build && bun run start
 
 ## Try it
 
-**As a person**, open the example's URL, such as <http://localhost:3001>. On testnet you need the chain's settlement token: [Circle's faucet](https://faucet.circle.com) has USDC for EVM testnets and Stellar. A Stellar account needs XLM from [Friendbot](https://lab.stellar.org/account/fund) and a USDC trustline first.
+**As a person**, open the example's URL, such as <http://localhost:3001>, and press **Read article**: `/` is a free landing page, and `/article` is the x402 resource. On testnet you need the chain's settlement token: [Circle's faucet](https://faucet.circle.com) has USDC for EVM testnets and Stellar. A Stellar account needs XLM from [Friendbot](https://lab.stellar.org/account/fund) and a USDC trustline first.
 
 **As an agent**, see the 402:
 
 ```sh
-curl -i http://localhost:3001
+curl -i http://localhost:3001/article
 ```
 
 Then pay it. Put a Stellar secret key in `STELLAR_SECRET` or an EVM private key in `EVM_PRIVATE_KEY`, holding the settlement token, then:
 
 ```sh
 cd apps/agent
-bun run start http://localhost:3001
+bun run start http://localhost:3001/article
 ```
 
 It prints the settlement transaction and the article as Markdown.
