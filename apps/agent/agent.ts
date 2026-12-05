@@ -4,7 +4,7 @@ import { createEd25519Signer } from "@x402/stellar";
 import { ExactStellarScheme } from "@x402/stellar/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 
-const url = process.argv[2] ?? "http://localhost:3001";
+const url = process.argv[2] ?? "http://localhost:3001/article";
 const { STELLAR_SECRET, EVM_PRIVATE_KEY } = process.env;
 
 const client = new x402Client().setSpendControls(false);

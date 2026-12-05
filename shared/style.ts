@@ -55,6 +55,10 @@ article code { font: 400 0.86em var(--font-mono); }
 article :not(pre) > code { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
 article pre { margin: 0 0 24px; padding: 24px; overflow-x: auto; background: var(--ink); color: var(--paper); border-radius: 14px; font-size: 15px; line-height: 1.6; }
 
+.center { align-items: center; justify-content: center; }
+.button { display: inline-flex; align-items: center; height: 60px; padding: 0 34px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 500; font-size: 18px; text-decoration: none; }
+.button:hover { background: #2a2a2a; }
+
 .site-footer { border-top: 1px solid var(--line); }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 32px; font-size: 14px; color: var(--ink-muted); }
 
